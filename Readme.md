@@ -48,3 +48,11 @@ Keep the initial repository lightweight and modular while the exact directory la
 2. **Stand up the graph database:** Run a local graph database instance (such as Neo4j) with basic uniqueness constraints so entities do not silently duplicate.
 3. **Build one seed loader first:** Write a small script that ingests a limited batch of reviewed venom records into the graph and verify relationships with a basic query.
 4. **Build one literature mining prototype:** Run a small script over a handful of papers to extract species and toxin names plus a searchable summary, log raw vs. normalized names, and inspect outputs before scaling up.
+
+---
+
+## Additional Planning Points
+
+* **Entity Normalization & Ambiguity Handling:** Define how raw extracted names map to canonical IDs (exact match, synonym lookup, fuzzy/embedding match) and how unmatched names are tagged for review instead of silently creating duplicates.
+* **Evaluation & Quality Baseline:** Create a small manually labeled set of papers/abstracts early to track extraction precision, recall, and summary usefulness before scaling batch mining.
+* **Rate Limits, Caching & Reproducibility:** Cache fetched articles and model responses locally during development, log prompt/model versions and timestamps, and make ingestion scripts idempotent so re-runs do not corrupt the graph.
